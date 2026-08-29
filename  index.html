@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishal Mishra — Lead Data Engineer</title>
+<meta name="description" content="First-principles engineer. Currently engineering Fidelity's enterprise data lakehouse — any data, any catalog, any engine.">
+<meta property="og:title" content="Vishal Mishra — Lead Data Engineer">
+<meta property="og:description" content="Engineering the enterprise lakehouse at Fidelity Investments. Deep in data platforms, wide across genAI, ML and backend.">
+<meta name="theme-color" content="#16111E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316111E'/%3E%3Cpath d='M16 5 L23 15 L9 15 Z' fill='%23FF6E8E'/%3E%3Cpath d='M11 18 L21 18 L16 27 Z' fill='%23B98CFF' opacity='.85'/%3E%3Cline x1='5' y1='16.5' x2='27' y2='16.5' stroke='%23B98CFF' stroke-width='1.4' stroke-dasharray='3 3'/%3E%3C/svg%3E">
+<script>
+/* set theme before first paint */
+(function(){
+  var t = "dark";
+  try{
+    t = localStorage.getItem("theme") ||
+        (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  }catch(e){}
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,400..800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sans:"Instrument Sans",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --disp:"Big Shoulders","Arial Narrow",sans-serif;
+  color-scheme: dark light;
+}
+/* midnight plum */
+[data-theme="dark"]{
+  --bg:#16111E; --panel:#201829; --panel-2:#1B1424;
+  --line:#352A42; --line-soft:#281F33; --contour:#2C2138;
+  --text:#F0EAF3; --muted:#ADA0B8; --dim:#6E6079;
+  --accent:#FF6E8E; --accent-hover:#FF8AA4;
+  --iris:#B98CFF;
+  --btn-bg:#FF5E82; --btn-ink:#2C0913;
+  --shadow:0 26px 60px -30px rgba(0,0,0,.75);
+  --glow:rgba(255,110,142,.16);
+  --frame-a:rgba(255,110,142,.5); --frame-b:rgba(185,140,255,.42);
+}
+/* warm parchment */
+[data-theme="light"]{
+  --bg:#EAE2D3; --panel:#F4EEE2; --panel-2:#EFE8DA;
+  --line:#D6CBB8; --line-soft:#E0D7C6; --contour:#DCD2C0;
+  --text:#221A2C; --muted:#574B60; --dim:#897C92;
+  --accent:#A8324F; --accent-hover:#85263E;
+  --iris:#614199;
+  --btn-bg:#B23A58; --btn-ink:#FFF1F4;
+  --shadow:0 22px 48px -26px rgba(40,28,50,.22);
+  --glow:transparent;
+  --frame-a:rgba(168,50,79,.42); --frame-b:rgba(97,65,153,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background-color .25s ease,color .25s ease}
+::selection{background:var(--btn-bg);color:var(--btn-ink)}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{padding:clamp(70px,10vw,120px) 0;border-top:1px solid var(--line-soft)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.nav-in{max-width:1080px;margin:0 auto;padding:13px clamp(18px,4vw,40px);display:flex;align-items:center;gap:24px}
+.logo{font-weight:600;font-size:15px;color:var(--text);letter-spacing:.01em}
+.nav-links{display:flex;align-items:center;gap:20px;margin-left:auto;font-size:14px}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--accent);text-decoration:none}
+.nav-links a.on{color:var(--accent)}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:border-color .18s,color .18s}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-btn svg{width:16px;height:16px}
+[data-theme="dark"] .ic-moon{display:none}
+[data-theme="light"] .ic-sun{display:none}
+@media(max-width:640px){.nav-links{gap:13px}.nav-links a[data-hide]{display:none}}
+
+/* ---------- labels ---------- */
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(34px,5.2vw,56px);line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin:0 0 18px}
+.lede{color:var(--muted);max-width:64ch;margin:0}
+.lede strong{color:var(--text);font-weight:600}
+
+/* ---------- hero ---------- */
+header.hero{position:relative;padding:clamp(120px,16vh,168px) 0 clamp(64px,8vw,92px);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.9;
+  -webkit-mask-image:radial-gradient(ellipse 95% 78% at 50% 0%,#000 25%,transparent 76%);
+  mask-image:radial-gradient(ellipse 95% 78% at 50% 0%,#000 25%,transparent 76%);}
+.hero-bg svg{width:100%;height:100%}
+.hero-bg path{stroke:var(--contour);fill:none;stroke-width:1.3}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.portrait{order:-1}}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--iris);letter-spacing:.16em;text-transform:uppercase;margin:0 0 22px;opacity:0;animation:fadeUp .7s ease .15s forwards}
+h1{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:.005em;font-size:clamp(58px,12.5vw,148px);margin:0 0 26px;color:var(--text)}
+h1 .line{display:block;overflow:hidden}
+h1 .line span{display:block;transform:translateY(112%);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+h1 .line:nth-child(2) span{animation-delay:.12s;color:var(--muted);font-weight:500}
+.tagline{max-width:56ch;color:var(--muted);font-size:clamp(16px,2vw,18.5px);margin:0;opacity:0;animation:fadeUp .7s ease .5s forwards}
+.tagline b{color:var(--text);font-weight:600}
+.tagline .hot{color:var(--accent);font-weight:600}
+.range-line{max-width:56ch;color:var(--dim);font-size:15px;margin:14px 0 0;opacity:0;animation:fadeUp .7s ease .62s forwards}
+.range-line b{color:var(--muted);font-weight:600}
+.tech-strip{font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.05em;margin:20px 0 0;opacity:0;animation:fadeUp .7s ease .74s forwards}
+.tech-strip i{font-style:normal;color:var(--iris)}
+@keyframes rise{to{transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.portrait{position:relative;width:clamp(140px,20vw,204px);opacity:0;animation:fadeUp .8s ease .35s forwards}
+.portrait::before{content:"";position:absolute;inset:0;border:1.5px solid var(--frame-a);border-radius:24px;transform:translate(13px,13px);transition:transform .25s ease}
+.portrait::after{content:"";position:absolute;inset:0;border:1.5px solid var(--frame-b);border-radius:24px;transform:translate(-9px,-9px);transition:transform .25s ease}
+.portrait:hover::before{transform:translate(7px,7px)}
+.portrait:hover::after{transform:translate(-5px,-5px)}
+.portrait img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow),0 0 70px -18px var(--glow)}
+
+.stats{display:flex;flex-wrap:wrap;gap:clamp(22px,4.5vw,52px);margin:clamp(38px,5vw,52px) 0 0;padding:26px 0 0;border-top:1px solid var(--line);opacity:0;animation:fadeUp .7s ease .85s forwards}
+.stat .n{font-family:var(--disp);font-weight:700;font-size:clamp(30px,4.6vw,46px);line-height:1;color:var(--accent)}
+.stat .l{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-top:8px;max-width:20ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px;opacity:0;animation:fadeUp .7s ease 1s forwards}
+.btn{display:inline-flex;align-items:center;gap:9px;background:transparent;font-family:var(--sans);cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:11px 19px;font-size:14.5px;font-weight:500;color:var(--text);transition:border-color .18s,color .18s,transform .18s}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.btn.solid{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink);font-weight:600}
+.btn.solid:hover{filter:brightness(1.07);color:var(--btn-ink)}
+
+/* ---------- now / diagram ---------- */
+.triad-row{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.triad-chip{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:7px 15px;color:var(--muted)}
+.triad-chip b{color:var(--accent);font-weight:500}
+.pipe-card{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,30px);overflow-x:auto;margin-top:36px;transition:background-color .25s ease,border-color .25s ease}
+.pipe-card svg{display:block;min-width:640px;width:100%;height:auto}
+.pipe-cap{font-size:14px;color:var(--muted);margin-top:16px}
+.pipe-cap b{color:var(--text);font-weight:600}
+.wire{stroke:var(--line);stroke-width:1.5;fill:none}
+.n-box{fill:var(--panel);stroke:var(--line)}
+.n-label{fill:var(--muted);font-family:var(--mono);font-size:12px}
+.n-core{fill:var(--panel);stroke:var(--accent)}
+.n-core-t{fill:var(--accent);font-family:var(--mono);font-size:13px;font-weight:600}
+.n-core-s{fill:var(--dim);font-family:var(--mono);font-size:10.5px}
+.n-cat{fill:var(--panel);stroke:var(--iris)}
+.n-cat-t{fill:var(--iris);font-family:var(--mono);font-size:12px}
+.n-eng{fill:var(--text);font-family:var(--mono);font-size:12px}
+.flow{fill:var(--accent)}
+.node-pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* ---------- principles ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:38px}
+.pcell{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .22s ease,border-color .22s ease,background-color .25s ease}
+.pcell:hover{transform:translateY(-4px);border-color:var(--iris)}
+.pcell .k{font-family:var(--disp);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.02em;line-height:1;margin:0 0 10px;color:var(--iris)}
+.pcell p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* ---------- experience ---------- */
+.arc{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin:6px 0 34px}
+.arc .arc-title{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.04em}
+.arc .lvl{display:inline-flex;gap:6px}
+.lvl i{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.05em;border:1px solid var(--line);color:var(--dim);border-radius:5px;padding:2px 7px}
+.lvl i.on{color:var(--accent);border-color:var(--accent)}
+.log{position:relative;margin:0;padding:0;list-style:none}
+.log::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.snap{position:relative;padding:0 0 clamp(38px,5vw,50px) clamp(30px,4vw,44px)}
+.snap:last-child{padding-bottom:0}
+.snap::before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--dim)}
+.snap.now::before{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+.snap-meta{font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.05em;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.snap-meta b{color:var(--muted);font-weight:500}
+.badge{font-size:10.5px;color:var(--accent);border:1px solid var(--accent);border-radius:5px;padding:1px 7px;letter-spacing:.06em}
+.snap h3{font-family:var(--disp);font-weight:700;font-size:clamp(23px,3vw,30px);text-transform:uppercase;letter-spacing:.02em;line-height:1;margin:0 0 14px}
+.snap ul{margin:0;padding:0;list-style:none;max-width:74ch}
+.snap li{padding:5px 0 5px 20px;position:relative;color:var(--muted);font-size:15.5px}
+.snap li::before{content:"—";position:absolute;left:0;color:var(--accent);opacity:.6}
+.snap li b{color:var(--text);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--iris);border:1px solid var(--line);border-radius:5px;padding:3px 9px}
+.range-note{font-size:15px;color:var(--dim);max-width:64ch;margin:0 0 34px}
+.range-note b{color:var(--muted);font-weight:600}
+.exp-sub{margin-top:clamp(56px,8vw,80px)}
+
+/* ---------- copyright (USP) ---------- */
+.patent{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:16px;padding:clamp(22px,4vw,34px);margin-top:18px}
+.patent .seal{font-family:var(--disp);font-weight:800;font-size:13px;letter-spacing:.2em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:9px 16px;text-transform:uppercase;opacity:.95;white-space:nowrap}
+.patent h3{font-family:var(--disp);font-weight:700;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:0;line-height:1.05}
+.patent p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.patent .go{margin-left:auto;font-size:14px;white-space:nowrap}
+@media(max-width:700px){.patent .go{margin-left:0}}
+
+/* ---------- projects ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:38px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.pcard{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:12px;transition:transform .22s ease,border-color .22s ease,background-color .25s ease}
+.pcard:hover{transform:translateY(-4px);border-color:var(--accent)}
+.pcard .top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.pcard h3{font-family:var(--disp);font-weight:700;font-size:25px;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1}
+.pcard .yr{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.08em}
+.pcard p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.pcard .stat-line{font-family:var(--mono);font-size:12px;color:var(--iris);letter-spacing:.02em}
+.pcard .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line-soft);padding-top:14px}
+.pcard .foot .tags{margin:0}
+.pcard .open{font-size:13.5px;white-space:nowrap}
+.pcard .internal{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.05em;white-space:nowrap}
+
+/* ---------- skills ---------- */
+.ns-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:38px}
+.ns{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;transition:background-color .25s ease,border-color .25s ease}
+.ns h3{font-size:14.5px;color:var(--text);font-weight:600;letter-spacing:.01em;margin:0 0 14px}
+.ns .tags .tag{color:var(--muted);border-color:var(--line-soft)}
+.ns .tags .tag.hot{color:var(--accent);border-color:var(--accent)}
+
+/* ---------- achievements ---------- */
+.ach{margin:30px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.ach li{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line-soft);font-size:15px}
+.ach .what{color:var(--text)}
+.ach .what a{color:var(--text);border-bottom:1px dotted var(--dim)}
+.ach .what a:hover{color:var(--accent);text-decoration:none;border-color:var(--accent)}
+.ach .where{font-family:var(--mono);color:var(--dim);font-size:12px;letter-spacing:.04em}
+
+/* ---------- contact ---------- */
+.contact h2{font-size:clamp(44px,8vw,90px)}
+.email{font-family:var(--mono);font-size:clamp(16px,3vw,24px);color:var(--accent);word-break:break-all}
+.copy-hint{font-size:13px;color:var(--dim);margin-left:12px;opacity:0;transition:opacity .3s}
+.copy-hint.show{opacity:1}
+footer{padding:34px 0 46px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;letter-spacing:.03em}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.08s}.reveal[data-d="2"]{transition-delay:.16s}
+.reveal[data-d="3"]{transition-delay:.24s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top">Vishal Mishra</a>
+    <div class="nav-links">
+      <a href="#now">Now</a>
+      <a href="#experience" data-hide>Experience</a>
+      <a href="#copyright" data-hide>Copyright</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills" data-hide>Skills</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch color theme">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4 8.6 8.6 0 1 0 20.6 14.2Z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 620" preserveAspectRatio="none">
+      <path d="M-20,70 C220,40 460,96 720,72 S1220,44 1460,76"/>
+      <path d="M-20,150 C240,118 480,182 740,152 S1230,120 1460,158"/>
+      <path d="M-20,235 C230,200 500,268 760,236 S1240,204 1460,244"/>
+      <path d="M-20,325 C250,288 520,362 780,326 S1250,292 1460,334"/>
+      <path d="M-20,420 C240,382 540,458 800,420 S1260,384 1460,428"/>
+      <path d="M-20,520 C260,480 560,558 820,518 S1270,480 1460,526"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Lead Data Engineer · Fidelity Investments</p>
+        <h1>
+          <span class="line"><span>Vishal</span></span>
+          <span class="line"><span>Mishra</span></span>
+        </h1>
+        <p class="tagline"><b>First-principles engineer</b> — I find the problem underneath the problem, then build the fix. Currently engineering Fidelity's enterprise lakehouse: <span class="hot">any data, any catalog, any engine</span>.</p>
+        <p class="range-line">Deep in <b>data platforms and security</b>, wide across <b>genAI, ML and backend</b> — from a cost platform saving $1.2M so far to a government-copyrighted medical-imaging model.</p>
+        <p class="tech-strip">Working with <i>Apache Iceberg</i> · <i>Snowflake</i> · <i>Spark</i> · <i>Trino</i> · <i>MLOps</i> · <i>LLMs</i></p>
+      </div>
+
+      <figure class="portrait">
+        <img src="data:image/jpeg;base64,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" alt="Vishal Mishra" width="200" height="200">
+      </figure>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat"><div class="n" data-count="5" data-suffix="+">0</div><div class="l">years of engineering</div></div>
+      <div class="stat"><div class="n" data-count="1.2" data-prefix="$" data-suffix="M" data-dec="1">0</div><div class="l">saved · $5M projected in 12 mo</div></div>
+      <div class="stat"><div class="n" data-count="1200" data-comma="1">0</div><div class="l">hours automated / month</div></div>
+      <div class="stat"><div class="n" data-count="1">0</div><div class="l">Govt. of India copyright</div></div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn solid" href="#contact">Get in touch</a>
+      <a class="btn" href="https://github.com/vishalaadee" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/aadeevishal/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <!-- Drop your resume PDF next to this file with this exact name -->
+      <a class="btn" href="Vishal_Mishra_Resume.pdf">Resume ↓</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= NOW ================= -->
+<section id="now">
+  <div class="wrap">
+    <p class="eyebrow reveal">What I'm engineering now</p>
+    <h2 class="reveal">Any data, any catalog,<br>any engine</h2>
+    <p class="lede reveal" data-d="1">At Fidelity I'm engineering the <strong>enterprise data lakehouse and its security model</strong>: data lands once in open Iceberg tables, access rules live in a central catalog — federated, so governance follows the data — and every engine reads the same tables directly. Alongside it, I'm leading a <strong>genAI project for broker compliance</strong>, putting LLMs to work on real regulatory workflows.</p>
+
+    <div class="triad-row reveal" data-d="1">
+      <span class="triad-chip"><b>any data</b> — files, streams, tables</span>
+      <span class="triad-chip"><b>any catalog</b> — federated governance</span>
+      <span class="triad-chip"><b>any engine</b> — spark · trino · duckdb · snowflake</span>
+    </div>
+
+    <div class="pipe-card reveal" data-d="2">
+      <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: any data flows into Iceberg tables governed by a federated catalog, read directly by Spark, Trino, DuckDB and Snowflake" id="pipe">
+        <defs>
+          <path id="pIn1" d="M150,105 C240,105 260,150 350,150"/>
+          <path id="pIn2" d="M150,195 C240,195 260,150 350,150"/>
+          <path id="pE1" d="M550,150 C640,150 660,60 745,60"/>
+          <path id="pE2" d="M550,150 C640,150 660,120 745,120"/>
+          <path id="pE3" d="M550,150 C640,150 660,180 745,180"/>
+          <path id="pE4" d="M550,150 C640,150 660,240 745,240"/>
+        </defs>
+        <g class="wire">
+          <use href="#pIn1"/><use href="#pIn2"/>
+          <use href="#pE1"/><use href="#pE2"/><use href="#pE3"/><use href="#pE4"/>
+          <path d="M450,96 L450,64" stroke-dasharray="3 4"/>
+        </g>
+        <g>
+          <rect class="n-box" x="60" y="86" width="90" height="38" rx="7"/>
+          <text class="n-label" x="105" y="109" text-anchor="middle">files</text>
+          <rect class="n-box" x="60" y="176" width="90" height="38" rx="7"/>
+          <text class="n-label" x="105" y="199" text-anchor="middle">streams</text>
+        </g>
+        <g class="node-pulse">
+          <rect class="n-cat" x="368" y="30" width="164" height="34" rx="7"/>
+          <text class="n-cat-t" x="450" y="51" text-anchor="middle">federated catalog</text>
+        </g>
+        <g>
+          <rect class="n-core" x="350" y="118" width="200" height="64" rx="9"/>
+          <text class="n-core-t" x="450" y="145" text-anchor="middle">iceberg tables</text>
+          <text class="n-core-s" x="450" y="166" text-anchor="middle">stored once · open format</text>
+        </g>
+        <g>
+          <rect class="n-box" x="745" y="42" width="95" height="36" rx="7"/>
+          <text class="n-eng" x="792" y="64" text-anchor="middle">spark</text>
+          <rect class="n-box" x="745" y="102" width="95" height="36" rx="7"/>
+          <text class="n-eng" x="792" y="124" text-anchor="middle">trino</text>
+          <rect class="n-box" x="745" y="162" width="95" height="36" rx="7"/>
+          <text class="n-eng" x="792" y="184" text-anchor="middle">duckdb</text>
+          <rect class="n-box" x="745" y="222" width="95" height="36" rx="7"/>
+          <text class="n-eng" x="792" y="244" text-anchor="middle">snowflake</text>
+        </g>
+        <g class="flow">
+          <circle r="3"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#pIn1"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#pIn2"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="3s" begin=".2s" repeatCount="indefinite"><mpath href="#pE1"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="3s" begin="1s" repeatCount="indefinite"><mpath href="#pE2"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="3s" begin="1.8s" repeatCount="indefinite"><mpath href="#pE3"/></animateMotion></circle>
+          <circle r="3"><animateMotion dur="3s" begin="2.6s" repeatCount="indefinite"><mpath href="#pE4"/></animateMotion></circle>
+        </g>
+      </svg>
+      <p class="pipe-cap"><b>The idea in one picture:</b> store data once in open tables, govern it through the catalog, and let every engine read it directly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRINCIPLES ================= -->
+<section id="principles">
+  <div class="wrap">
+    <p class="eyebrow reveal">How I think</p>
+    <h2 class="reveal">First principles, always</h2>
+    <div class="pgrid">
+      <div class="pcell reveal">
+        <p class="k">Strip it down</p>
+        <p>Every problem gets reduced to what's actually true — not how it's always been done. The best solutions usually start by deleting an assumption.</p>
+      </div>
+      <div class="pcell reveal" data-d="1">
+        <p class="k">Find the real problem</p>
+        <p>The ticket is rarely the problem. A $1.2M cost win started as "our warehouse bill looks high" — the real issue was usage patterns nobody had measured.</p>
+      </div>
+      <div class="pcell reveal" data-d="2">
+        <p class="k">Build the fix</p>
+        <p>Ideas are cheap; shipped systems change behavior. I'd rather deploy the 80% solution this month than present the 100% one next quarter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow reveal">Experience</p>
+    <h2 class="reveal">The specialist arc</h2>
+    <div class="arc reveal" data-d="1">
+      <span class="arc-title">Fidelity Investments — five levels in three years</span>
+      <span class="lvl"><i>L1</i><i>L2</i><i>L3</i><i>L4</i><i class="on">L5</i></span>
+    </div>
+
+    <ol class="log">
+      <li class="snap now reveal">
+        <p class="snap-meta"><span>Dec 2025 — Present</span><span class="badge">L5</span><b>Fidelity Investments</b></p>
+        <h3>Lead Data Engineer</h3>
+        <ul>
+          <li>Architecting the <b>enterprise data lakehouse and its security model</b> — governed, open-format tables that any engine can read.</li>
+          <li>Leading the <b>broker compliance genAI project</b> — applying LLMs to real regulatory workflows.</li>
+        </ul>
+        <div class="tags"><span class="tag">iceberg</span><span class="tag">data security</span><span class="tag">genai</span><span class="tag">llms</span></div>
+      </li>
+
+      <li class="snap reveal">
+        <p class="snap-meta"><span>Aug 2024 — Nov 2025</span><span class="badge">L4</span><b>Fidelity Investments</b></p>
+        <h3>Data Engineer</h3>
+        <ul>
+          <li>Built the <b>Snowflake cost-optimization platform</b> — analyzed warehouse usage patterns across the firm and recommended right-sized configurations, driving <b>$1.2M in savings so far, with $5M projected over the next 12 months</b>.</li>
+          <li>Automated <b>trade-detail extraction on AWS SageMaker</b> with an <b>MLOps</b> deployment workflow — saving <b>1,200 manual hours a month</b>.</li>
+          <li>Developed a <b>reconciliation framework</b> used by teams across Fidelity for data consistency, resiliency and catching record mismatches after migrations.</li>
+        </ul>
+        <div class="tags"><span class="tag">snowflake</span><span class="tag">aws sagemaker</span><span class="tag">mlops</span><span class="tag">python</span></div>
+      </li>
+
+      <li class="snap reveal">
+        <p class="snap-meta"><span>Nov 2023 — Aug 2024</span><span class="badge">L3</span><b>Fidelity Investments · Data Architecture (Analytics Lab)</b></p>
+        <h3>Associate Data Engineer</h3>
+        <ul>
+          <li>Built the <b>Snowflake SSO package</b> — associates connect to SnowSQL without typing credentials, using Azure Active Directory, OpenID Connect and RBAC to issue access tokens.</li>
+          <li>Created <b>SnapLogic pipelines</b> for financial data management.</li>
+        </ul>
+        <div class="tags"><span class="tag">snaplogic</span><span class="tag">trovares graph db</span><span class="tag">snowflake</span><span class="tag">jenkins</span></div>
+      </li>
+
+      <li class="snap reveal">
+        <p class="snap-meta"><span>Aug 2023 — Nov 2023</span><span class="badge">L2</span><b>Fidelity Investments · Chennai</b></p>
+        <h3>Executive Graduate Trainee</h3>
+        <ul>
+          <li>Selected for Fidelity's internationally recognized <b>LEAP program</b> — intensive training across data engineering and data science.</li>
+          <li><b>Led a team</b> through an end-to-end use case: raw-data ingestion, <b>data modelling, cleaning, integration and Power BI reporting</b>.</li>
+          <li>Business goal: design a <b>fund targeting women across the US population</b> and make it sellable and profitable — turning raw data into a go-to-market recommendation.</li>
+        </ul>
+        <div class="tags"><span class="tag">power bi</span><span class="tag">data modelling</span><span class="tag">pl/sql</span></div>
+      </li>
+
+      <li class="snap reveal">
+        <p class="snap-meta"><span>Feb 2023 — Jul 2023</span><span class="badge">L1</span><b>Fidelity Investments · Data Architecture &amp; Engineering</b></p>
+        <h3>Data Science Intern</h3>
+        <ul>
+          <li>Developed and deployed a <b>Question-Answer chatbot and a classification model</b> that auto-resolve AWS and Azure queries raised in the team's channels.</li>
+          <li>Worked on <b>large language models, GNNs and NLP</b> — the foundation for the genAI work I lead today.</li>
+        </ul>
+        <div class="tags"><span class="tag">llms</span><span class="tag">nlp</span><span class="tag">gnns</span></div>
+      </li>
+    </ol>
+
+    <div class="exp-sub">
+      <h2 class="reveal" style="font-size:clamp(28px,4vw,42px)">The generalist years</h2>
+      <p class="range-note reveal" data-d="1">Before specializing in data platforms, I built across the stack — <b>architecture leadership, teaching, NLP, computer vision and a startup that didn't make it</b>. That range is why I can sit between data, ML and product teams comfortably.</p>
+
+      <ol class="log">
+        <li class="snap reveal">
+          <p class="snap-meta"><span>Jul 2022 — Jul 2023</span><b>JSS R&amp;D Team · Mysore</b></p>
+          <h3>Head of Architecture</h3>
+          <ul>
+            <li>Designed and ran the architecture of the university's <b>placement portal</b> — and hired and managed the team that built it.</li>
+          </ul>
+        </li>
+        <li class="snap reveal">
+          <p class="snap-meta"><span>Sep 2022 — Jan 2023</span><b>Coding Ninjas · Remote</b></p>
+          <h3>Teaching Assistant</h3>
+          <ul>
+            <li>Solved <b>714 doubts at a 4.7/5 rating</b> across data structures and Python — debugging sessions, assignments and projects.</li>
+          </ul>
+        </li>
+        <li class="snap reveal">
+          <p class="snap-meta"><span>Aug 2022 — Nov 2022</span><b>GE HealthCare · GE HACK'E'LTH</b></p>
+          <h3>NLP Intern</h3>
+          <ul>
+            <li>Built a <b>spaCy application that surfaces actionable text</b> from error logs and service manuals, cutting the manual effort of digging through documentation.</li>
+          </ul>
+        </li>
+        <li class="snap reveal">
+          <p class="snap-meta"><span>Oct 2021 — May 2022</span><b>VirtualMe.ai</b></p>
+          <h3>Founding Member</h3>
+          <ul>
+            <li>Virtual try-on SaaS — renders how clothing looks on your body size, color and build. Shipped it, pitched it, <b>didn't raise</b> — the fastest product education I've had.</li>
+          </ul>
+        </li>
+        <li class="snap reveal">
+          <p class="snap-meta"><span>Sep 2020 — May 2021</span><b>Intelligent Mobility Labs</b></p>
+          <h3>Deep Learning Engineer · Founding Member</h3>
+          <ul>
+            <li>Computer vision for autonomous vehicles: <b>depth estimation (MonoDepth2), YOLOv3 detection, U-Net and MobileNet segmentation</b> — with ConvLSTM for temporal consistency through occlusion.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COPYRIGHT (USP) ================= -->
+<section id="copyright">
+  <div class="wrap">
+    <p class="eyebrow reveal">Recognition</p>
+    <h2 class="reveal">A Government of India copyright</h2>
+    <p class="lede reveal" data-d="1">Original problem-solving is what I care about most — and one of my models is formally registered as a copyright with the Government of India.</p>
+    <div class="patent reveal" data-d="1">
+      <span class="seal">Govt. of India · Copyright</span>
+      <div>
+        <h3>Clinical dental fluorosis detection</h3>
+        <p>A deep-learning model that detects clinical dental fluorosis from mobile photos — registered February 2025</p>
+      </div>
+      <a class="go" href="https://github.com/vishalaadee/Patent" target="_blank" rel="noopener noreferrer">read more ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow reveal">Projects</p>
+    <h2 class="reveal">Things that shipped</h2>
+
+    <div class="grid2">
+      <article class="pcard reveal">
+        <div class="top"><h3>CI/CD Deployment Pipeline</h3><span class="yr">2024</span></div>
+        <p>A Jenkins pipeline that automates deployment of data models and AIP/SSP scripts end to end — turning manual, error-prone releases into one governed CI/CD flow.</p>
+        <p class="stat-line">data model + AIP + SSP · automated releases</p>
+        <div class="foot">
+          <div class="tags"><span class="tag">jenkins</span><span class="tag">ci/cd</span><span class="tag">mlops</span><span class="tag">snowflake</span></div>
+          <span class="internal">Fidelity · internal</span>
+        </div>
+      </article>
+
+      <article class="pcard reveal" data-d="1">
+        <div class="top"><h3>Placement Portal</h3><span class="yr">2022–23</span></div>
+        <p>Backend and database for JSS Institution's three official placement portals — the system every graduating student goes through, built as Head of Architecture.</p>
+        <p class="stat-line">7,000+ requests a day · 15,000+ students a year · 107 endpoints</p>
+        <div class="foot">
+          <div class="tags"><span class="tag">fastapi</span><span class="tag">react</span><span class="tag">postgres</span><span class="tag">aws</span></div>
+          <a class="open" href="https://sjceplacements.org/" target="_blank" rel="noopener noreferrer">open ↗</a>
+        </div>
+      </article>
+
+      <article class="pcard reveal" data-d="1">
+        <div class="top"><h3>Alumni Network</h3><span class="yr">2022</span></div>
+        <p>University alumni platform connecting students with industry professionals for mentoring and referrals.</p>
+        <p class="stat-line">5,000+ students on board</p>
+        <div class="foot">
+          <div class="tags"><span class="tag">fastapi</span><span class="tag">react</span><span class="tag">postgres</span></div>
+          <a class="open" href="https://sjcealumni.vercel.app/" target="_blank" rel="noopener noreferrer">open ↗</a>
+        </div>
+      </article>
+
+      <article class="pcard reveal" data-d="2">
+        <div class="top"><h3>Shikayat-Niwas</h3><span class="yr">2022</span></div>
+        <p>Hostel grievance platform giving wardens real-time tracking of student issues instead of paper registers.</p>
+        <p class="stat-line">70+ complaints resolved in month one</p>
+        <div class="foot">
+          <div class="tags"><span class="tag">fastapi</span><span class="tag">react</span><span class="tag">postgres</span></div>
+          <a class="open" href="https://hostel-grievance.vercel.app/" target="_blank" rel="noopener noreferrer">open ↗</a>
+        </div>
+      </article>
+
+      <article class="pcard reveal" data-d="2">
+        <div class="top"><h3>Tijor.AI</h3><span class="yr">2022</span></div>
+        <p>Two-factor ATM authentication combining facial recognition with a PIN — recognition works across four angles per user.</p>
+        <p class="stat-line">face + PIN · MTCNN + Siamese networks</p>
+        <div class="foot">
+          <div class="tags"><span class="tag">deep learning</span><span class="tag">computer vision</span></div>
+          <a class="open" href="https://github.com/vishalaadee/ATM-authentication" target="_blank" rel="noopener noreferrer">source ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow reveal">Skills</p>
+    <h2 class="reveal">What I work with</h2>
+
+    <div class="ns-grid">
+      <div class="ns reveal">
+        <h3>Lakehouse &amp; data platforms</h3>
+        <div class="tags"><span class="tag hot">apache iceberg</span><span class="tag hot">trino</span><span class="tag hot">duckdb</span><span class="tag">spark</span><span class="tag">snowflake</span><span class="tag">snaplogic</span><span class="tag">trovares graph db</span><span class="tag">aws glue</span></div>
+      </div>
+      <div class="ns reveal" data-d="1">
+        <h3>Governance &amp; security</h3>
+        <div class="tags"><span class="tag hot">catalog federation</span><span class="tag">access control (rbac)</span><span class="tag">openid connect</span><span class="tag">azure active directory</span><span class="tag">auditing</span><span class="tag">sso</span></div>
+      </div>
+      <div class="ns reveal" data-d="1">
+        <h3>GenAI &amp; MLOps</h3>
+        <div class="tags"><span class="tag hot">llms</span><span class="tag hot">mlops</span><span class="tag">aws sagemaker</span><span class="tag">gnns</span><span class="tag">nlp</span><span class="tag">computer vision</span><span class="tag">deep learning</span></div>
+      </div>
+      <div class="ns reveal" data-d="2">
+        <h3>Languages</h3>
+        <div class="tags"><span class="tag">python</span><span class="tag">sql</span><span class="tag">pl/sql</span><span class="tag">c++</span></div>
+      </div>
+      <div class="ns reveal" data-d="2">
+        <h3>Cloud &amp; DevOps</h3>
+        <div class="tags"><span class="tag">aws</span><span class="tag">azure</span><span class="tag">jenkins ci/cd</span><span class="tag">s3</span><span class="tag">keyvault</span></div>
+      </div>
+      <div class="ns reveal" data-d="3">
+        <h3>Backend &amp; web</h3>
+        <div class="tags"><span class="tag">fastapi</span><span class="tag">flask</span><span class="tag">rest</span><span class="tag">reactjs</span><span class="tag">postgresql</span><span class="tag">mongodb</span></div>
+      </div>
+    </div>
+
+    <p class="eyebrow reveal" style="margin:64px 0 6px">Achievements</p>
+    <ul class="ach">
+      <li class="reveal"><span class="what">1st runner-up, global hackathon</span><span class="where">Fidelity Investments</span></li>
+      <li class="reveal"><span class="what"><a href="https://github.com/vishalaadee/Certificate/blob/9af230885257de18a6d55f13225817e617ec8620/Generic-cert-52509863844-Vishal_Mishra-29-08-24_12_22.pdf" target="_blank" rel="noopener noreferrer">AI Engineer Certificate</a></span><span class="where">Pro5.AI</span></li>
+      <li class="reveal"><span class="what"><a href="https://drive.google.com/file/d/1F0R56wUleMLvZXT16aVgXPaxXVCkcW6R/view?usp=sharing" target="_blank" rel="noopener noreferrer">CodeKaze — 1st of 500+ participants</a></span><span class="where">Coding Ninjas</span></li>
+      <li class="reveal"><span class="what"><a href="https://certificate.codingninjas.com/view/27b5e7ee57af9bf4" target="_blank" rel="noopener noreferrer">Top 5% — Data Structures &amp; Algorithms</a></span><span class="where">Coding Ninjas</span></li>
+      <li class="reveal"><span class="what"><a href="https://www.codechef.com/users/aadeevishal" target="_blank" rel="noopener noreferrer">CodeChef 3★ — peak 1612, best rank 985</a></span><span class="where">also on <a href="https://www.hackerrank.com/aadeevishal29?hr_r=1" target="_blank" rel="noopener noreferrer">HackerRank</a> · <a href="https://auth.geeksforgeeks.org/user/aadeevishal/" target="_blank" rel="noopener noreferrer">GFG</a></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="reveal">Let's talk</h2>
+    <p class="lede reveal" data-d="1">Lakehouse architecture, an interesting data problem, or a role you think I'd fit — email is the fastest way to reach me.</p>
+    <p class="reveal" data-d="2" style="margin-top:30px">
+      <a class="email" href="mailto:aadeevishal@gmail.com">aadeevishal@gmail.com</a>
+      <button class="btn" id="copyMail" type="button" style="margin-left:14px;font-size:13px;padding:8px 14px">copy</button>
+      <span class="copy-hint" id="copied">✓ copied</span>
+    </p>
+    <div class="cta-row" style="animation:none;opacity:1">
+      <a class="btn" href="https://github.com/vishalaadee" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/aadeevishal/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© <span id="yr"></span> Vishal Mishra</span>
+  <span>hand-built · single file · no trackers</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* theme toggle */
+  var btn = document.getElementById("themeBtn");
+  function label(){
+    btn.setAttribute("aria-label", "Switch to " + (document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark") + " theme");
+  }
+  label();
+  btn.addEventListener("click", function(){
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try{ localStorage.setItem("theme", next); }catch(e){}
+    label();
+  });
+
+  /* stat counters */
+  function startCounters(){
+    document.querySelectorAll("#stats .n").forEach(function(el){
+      var target = parseFloat(el.dataset.count);
+      var dec = parseInt(el.dataset.dec || "0", 10);
+      var pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
+      var comma = el.dataset.comma === "1";
+      function fmt(v){
+        var s = v.toFixed(dec);
+        if (comma) s = Number(s).toLocaleString("en-US");
+        return pre + s + suf;
+      }
+      if (reduced){ el.textContent = fmt(target); return; }
+      var t0 = null, dur = 1100;
+      function step(ts){
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(target * eased);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  if (reduced) startCounters();
+  else setTimeout(startCounters, 900);
+
+  /* pause diagram under reduced motion */
+  if (reduced){
+    var pipe = document.getElementById("pipe");
+    if (pipe && pipe.pauseAnimations) pipe.pauseAnimations();
+  }
+
+  /* scroll reveals */
+  if ("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* active nav link */
+  var links = [].slice.call(document.querySelectorAll(".nav-links a"));
+  if ("IntersectionObserver" in window){
+    var nio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+        }
+      });
+    }, {rootMargin:"-40% 0px -55% 0px"});
+    links.forEach(function(a){
+      var s = document.querySelector(a.getAttribute("href"));
+      if (s) nio.observe(s);
+    });
+  }
+
+  /* copy email */
+  var copyBtn = document.getElementById("copyMail"), hint = document.getElementById("copied");
+  copyBtn.addEventListener("click", function(){
+    function done(){ hint.classList.add("show"); setTimeout(function(){ hint.classList.remove("show"); }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("aadeevishal@gmail.com").then(done, done);
+    else done();
+  });
+})();
+</script>
+</body>
+</html>
