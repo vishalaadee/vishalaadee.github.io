@@ -204,6 +204,42 @@ h1 .line:nth-child(2) span{animation-delay:.12s;color:var(--muted);font-weight:5
 .pcard .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line-soft);padding-top:11px}
 .pcard .foot .tags{margin:0}
 .pcard .open{font-size:13.5px;white-space:nowrap}
+/* ===== project demo videos ===== */
+.proj-sub{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:34px 0 0;padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
+.proj-sub h3{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0}
+.proj-sub span{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.proj-intro{color:var(--muted);max-width:640px;margin:10px 0 0}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.vgrid.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:640px){.vgrid,.vgrid.two{grid-template-columns:1fr}}
+.vcard{padding:0;overflow:hidden;gap:0}
+.vcard .body{padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vcard h3{font-size:22px}
+.vshot{position:relative;display:block;width:100%;border:0;padding:0;margin:0;background:var(--panel);cursor:pointer;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:inherit}
+.vshot .chrome{display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--panel);border-bottom:1px solid var(--line-soft)}
+.vshot .chrome i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.vshot .chrome b{flex:1;margin-left:6px;font-family:var(--mono);font-weight:400;font-size:10.5px;color:var(--dim);background:var(--panel-2);border:1px solid var(--line-soft);border-radius:5px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vshot .scr{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.vshot video,.vshot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.vshot .live{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#fff;background:rgba(11,11,10,.72);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 9px 3px 8px;display:flex;align-items:center;gap:6px;backdrop-filter:blur(4px)}
+.vshot .live.demo::before{background:#D9BA7C;box-shadow:0 0 0 3px rgba(217,186,124,.25)}
+.vshot .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#5ED38A;box-shadow:0 0 0 3px rgba(94,211,138,.25)}
+.vshot .play{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:11px;color:var(--btn-ink);background:var(--btn-bg);border-radius:999px;padding:5px 11px;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.vcard:hover .play,.vshot:focus-visible .play{opacity:1;transform:none}
+.vshot:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(hover:none){.vshot .play{opacity:1;transform:none}}
+.vcard .links{display:flex;gap:14px}
+/* lightbox */
+.vbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:4vh 4vw;background:rgba(6,6,5,.86);backdrop-filter:blur(6px)}
+.vbox.on{display:flex}
+.vbox .inner{width:min(1180px,100%);display:flex;flex-direction:column;gap:12px}
+.vbox video{width:100%;max-height:78vh;border-radius:12px;border:1px solid #2a2925;background:#000}
+.vbox .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#EDEBE5}
+.vbox .bar strong{font-family:var(--disp);font-size:24px;text-transform:uppercase;letter-spacing:.02em}
+.vbox .bar a{font-size:14px;color:#D9BA7C}
+.vbox .x{font:inherit;font-family:var(--mono);font-size:12px;color:#EDEBE5;background:transparent;border:1px solid #3a3933;border-radius:999px;padding:6px 13px;cursor:pointer}
+.vbox .x:hover{border-color:#D9BA7C}
+
 
 /* ---------- times square tech billboard ---------- */
 .tsq{--scr:#0A0C10;--scr2:#0F131A;--bez:#1E242E;--neon:#E8C583;--neon2:#FFF4DE;--tv:#B9C2CE;
@@ -578,39 +614,139 @@ footer{padding:22px 0 30px;border-top:1px solid var(--line-soft);font-family:var
   <div class="wrap">
     <p class="eyebrow reveal">Projects</p>
     <h2 class="reveal">Things that shipped</h2>
+    <p class="proj-intro reveal">The previews are real screen recordings of each product running — tap one to watch the full demo.</p>
 
+    <div class="proj-sub reveal"><h3>Recent builds</h3><span>products · 2026</span></div>
+    <div class="vgrid">
+      <article class="pcard vcard reveal">
+        <button type="button" class="vshot" data-video="media/mysteryghar.mp4" data-title="Mystery Ghar" data-url="https://mysteryghar.com/" aria-label="Play the Mystery Ghar demo video">
+          <span class="chrome"><i></i><i></i><i></i><b>mysteryghar.com</b></span>
+          <span class="scr">
+            <img src="media/mysteryghar.jpg" alt="" loading="lazy" width="960" height="600">
+            <video muted loop playsinline preload="none" poster="media/mysteryghar.jpg" data-src="media/mysteryghar.mp4"></video>
+            <span class="live">LIVE</span>
+            <span class="play">▶ watch demo</span>
+          </span>
+        </button>
+        <div class="body">
+          <div class="top"><h3>Mystery Ghar</h3><span class="yr">2026</span></div>
+          <p>A multiplayer game hub for phones. Make a room, pick a case and race friends to name the culprit — plus escape rooms, board &amp; card games and calm brain games.</p>
+          <p class="stat-line">31 mysteries · rooms with codes · rejoin mid-game</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">multiplayer</span><span class="tag">web game</span><span class="tag">mobile-first</span></div>
+            <div class="links"><a class="open" href="https://mysteryghar.com/" target="_blank" rel="noopener noreferrer">play ↗</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard vcard reveal" data-d="1">
+        <button type="button" class="vshot" data-video="media/musicly.mp4" data-title="musicly.art" data-url="https://musicly.art/" aria-label="Play the musicly.art demo video">
+          <span class="chrome"><i></i><i></i><i></i><b>musicly.art</b></span>
+          <span class="scr">
+            <img src="media/musicly.jpg" alt="" loading="lazy" width="960" height="600">
+            <video muted loop playsinline preload="none" poster="media/musicly.jpg" data-src="media/musicly.mp4"></video>
+            <span class="live">LIVE</span>
+            <span class="play">▶ watch demo</span>
+          </span>
+        </button>
+        <div class="body">
+          <div class="top"><h3>musicly.art</h3><span class="yr">2026</span></div>
+          <p>Hum or play a melody and it writes down the notes, finds the key and tempo, then builds a full arrangement in the style you pick.</p>
+          <p class="stat-line">melody → key → style → arrangement · stem export</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">web audio</span><span class="tag">transcription</span><span class="tag">music</span></div>
+            <div class="links"><a class="open" href="https://musicly.art/" target="_blank" rel="noopener noreferrer">open ↗</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard vcard reveal" data-d="2">
+        <button type="button" class="vshot" data-video="media/rxscan.mp4" data-title="RxScan" data-url="https://medeasy-xi.vercel.app/" aria-label="Play the RxScan demo video">
+          <span class="chrome"><i></i><i></i><i></i><b>medeasy-xi.vercel.app</b></span>
+          <span class="scr">
+            <img src="media/rxscan.jpg" alt="" loading="lazy" width="960" height="600">
+            <video muted loop playsinline preload="none" poster="media/rxscan.jpg" data-src="media/rxscan.mp4"></video>
+            <span class="live">LIVE</span>
+            <span class="play">▶ watch demo</span>
+          </span>
+        </button>
+        <div class="body">
+          <div class="top"><h3>RxScan</h3><span class="yr">2026</span></div>
+          <p>Reads handwritten or printed prescriptions, explains each line in plain English, then compares medicine prices across Indian pharmacies.</p>
+          <p class="stat-line">Tata 1mg · PharmEasy · Apollo 24|7 · Netmeds</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">vision llm</span><span class="tag">ocr</span><span class="tag">health</span></div>
+            <div class="links"><a class="open" href="https://medeasy-xi.vercel.app/" target="_blank" rel="noopener noreferrer">open ↗</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard vcard reveal" data-d="1">
+        <button type="button" class="vshot" data-video="media/focal.mp4" data-title="Focal" data-url="" aria-label="Play the Focal demo video">
+          <span class="chrome"><i></i><i></i><i></i><b>focal · works offline in the browser</b></span>
+          <span class="scr">
+            <img src="media/focal.jpg" alt="" loading="lazy" width="960" height="600">
+            <video muted loop playsinline preload="none" poster="media/focal.jpg" data-src="media/focal.mp4"></video>
+            <span class="live demo">DEMO</span>
+            <span class="play">▶ watch demo</span>
+          </span>
+        </button>
+        <div class="body">
+          <div class="top"><h3>Focal</h3><span class="yr">2026</span></div>
+          <p>A calm daily planner: pick one thing to do at a time, track spends and bills, split trip costs in an Excel-like sheet and get insights from bank statements.</p>
+          <p class="stat-line">tasks · board · split sheet · money · voice quick add</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">productivity</span><span class="tag">finance</span><span class="tag">offline-first</span></div>
+            <div class="links"><span class="open" style="color:var(--dim)">demo only</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="proj-sub reveal"><h3>University platforms</h3><span>used by thousands of students · 2022–23</span></div>
+    <div class="vgrid two">
+      <article class="pcard vcard reveal">
+        <button type="button" class="vshot" data-video="media/placements.mp4" data-title="Placement Portal" data-url="https://sjceplacements.org/" aria-label="Play the Placement Portal demo video">
+          <span class="chrome"><i></i><i></i><i></i><b>sjceplacements.org</b></span>
+          <span class="scr">
+            <img src="media/placements.jpg" alt="" loading="lazy" width="960" height="600">
+            <video muted loop playsinline preload="none" poster="media/placements.jpg" data-src="media/placements.mp4"></video>
+            <span class="live">LIVE</span>
+            <span class="play">▶ watch demo</span>
+          </span>
+        </button>
+        <div class="body">
+          <div class="top"><h3>Placement Portal</h3><span class="yr">2022–23</span></div>
+          <p>Backend and database for JSS Institution's three official placement portals — the system every graduating student goes through, built as Head of Architecture.</p>
+          <p class="stat-line">7,000+ requests a day · 15,000+ students a year · 107 endpoints</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">fastapi</span><span class="tag">react</span><span class="tag">postgres</span><span class="tag">aws</span></div>
+            <div class="links"><a class="open" href="https://sjceplacements.org/" target="_blank" rel="noopener noreferrer">open ↗</a></div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard vcard reveal" data-d="1">
+        <button type="button" class="vshot" data-video="media/alumni.mp4" data-title="Alumni Network" data-url="https://sjcealumni.vercel.app/" aria-label="Play the Alumni Network demo video">
+          <span class="chrome"><i></i><i></i><i></i><b>sjcealumni.vercel.app</b></span>
+          <span class="scr">
+            <img src="media/alumni.jpg" alt="" loading="lazy" width="960" height="600">
+            <video muted loop playsinline preload="none" poster="media/alumni.jpg" data-src="media/alumni.mp4"></video>
+            <span class="live">LIVE</span>
+            <span class="play">▶ watch demo</span>
+          </span>
+        </button>
+        <div class="body">
+          <div class="top"><h3>Alumni Network</h3><span class="yr">2022</span></div>
+          <p>University alumni platform connecting students with industry professionals for mentoring and referrals.</p>
+          <p class="stat-line">5,000+ students on board</p>
+          <div class="foot">
+            <div class="tags"><span class="tag">fastapi</span><span class="tag">react</span><span class="tag">postgres</span></div>
+            <div class="links"><a class="open" href="https://sjcealumni.vercel.app/" target="_blank" rel="noopener noreferrer">open ↗</a></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="proj-sub reveal"><h3>Research &amp; ML</h3><span>source code</span></div>
     <div class="grid2">
       <article class="pcard reveal">
-        <div class="top"><h3>Placement Portal</h3><span class="yr">2022–23</span></div>
-        <p>Backend and database for JSS Institution's three official placement portals — the system every graduating student goes through, built as Head of Architecture.</p>
-        <p class="stat-line">7,000+ requests a day · 15,000+ students a year · 107 endpoints</p>
-        <div class="foot">
-          <div class="tags"><span class="tag">fastapi</span><span class="tag">react</span><span class="tag">postgres</span><span class="tag">aws</span></div>
-          <a class="open" href="https://sjceplacements.org/" target="_blank" rel="noopener noreferrer">open ↗</a>
-        </div>
-      </article>
-
-      <article class="pcard reveal" data-d="1">
-        <div class="top"><h3>Alumni Network</h3><span class="yr">2022</span></div>
-        <p>University alumni platform connecting students with industry professionals for mentoring and referrals.</p>
-        <p class="stat-line">5,000+ students on board</p>
-        <div class="foot">
-          <div class="tags"><span class="tag">fastapi</span><span class="tag">react</span><span class="tag">postgres</span></div>
-          <a class="open" href="https://sjcealumni.vercel.app/" target="_blank" rel="noopener noreferrer">open ↗</a>
-        </div>
-      </article>
-
-      <article class="pcard reveal" data-d="1">
-        <div class="top"><h3>Shikayat-Niwas</h3><span class="yr">2022</span></div>
-        <p>Hostel grievance platform giving wardens real-time tracking of student issues instead of paper registers.</p>
-        <p class="stat-line">70+ complaints resolved in month one</p>
-        <div class="foot">
-          <div class="tags"><span class="tag">fastapi</span><span class="tag">react</span><span class="tag">postgres</span></div>
-          <a class="open" href="https://hostel-grievance.vercel.app/" target="_blank" rel="noopener noreferrer">open ↗</a>
-        </div>
-      </article>
-
-      <article class="pcard reveal" data-d="2">
         <div class="top"><h3>Tijor.AI</h3><span class="yr">2022</span></div>
         <p>Two-factor ATM authentication combining facial recognition with a PIN — recognition works across four angles per user.</p>
         <p class="stat-line">face + PIN · MTCNN + Siamese networks</p>
@@ -622,6 +758,13 @@ footer{padding:22px 0 30px;border-top:1px solid var(--line-soft);font-family:var
     </div>
   </div>
 </section>
+
+<div class="vbox" id="vbox" role="dialog" aria-modal="true" aria-label="Project demo video" hidden>
+  <div class="inner">
+    <div class="bar"><strong id="vboxTitle"></strong><span style="display:flex;gap:14px;align-items:center"><a id="vboxLink" href="#" target="_blank" rel="noopener noreferrer">open live site ↗</a><button type="button" class="x" id="vboxClose">close ✕</button></span></div>
+    <video id="vboxVideo" controls playsinline></video>
+  </div>
+</div>
 
 <!-- ================= SKILLS ================= -->
 <section id="skills">
@@ -783,6 +926,46 @@ footer{padding:22px 0 30px;border-top:1px solid var(--line-soft);font-family:var
   } else {
     document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
   }
+
+
+  /* project demo videos: play in view, lightbox on click */
+  (function(){
+    var vids = [].slice.call(document.querySelectorAll(".vshot video"));
+    function load(v){ if (!v.src && v.dataset.src){ v.src = v.dataset.src; } }
+    function show(v){ var img = v.previousElementSibling; if (img && img.tagName === "IMG") img.style.visibility = "hidden"; }
+    vids.forEach(function(v){ v.addEventListener("playing", function(){ show(v); }); });
+    if (!reduced && "IntersectionObserver" in window){
+      var vio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          var v = e.target;
+          if (e.isIntersecting){ load(v); var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+          else { v.pause(); }
+        });
+      }, {threshold:.35});
+      vids.forEach(function(v){ vio.observe(v); });
+    }
+    var box = document.getElementById("vbox"), bv = document.getElementById("vboxVideo");
+    var bt = document.getElementById("vboxTitle"), bl = document.getElementById("vboxLink");
+    var lastBtn = null;
+    function close(){
+      bv.pause(); bv.removeAttribute("src"); bv.load();
+      box.classList.remove("on"); box.hidden = true; document.body.style.overflow = "";
+      if (lastBtn) lastBtn.focus();
+    }
+    document.querySelectorAll(".vshot").forEach(function(b){
+      b.addEventListener("click", function(){
+        lastBtn = b;
+        bt.textContent = b.dataset.title; if (b.dataset.url){ bl.href = b.dataset.url; bl.style.display = ""; } else { bl.removeAttribute("href"); bl.style.display = "none"; }
+        bv.src = b.dataset.video; bv.muted = false;
+        box.hidden = false; box.classList.add("on"); document.body.style.overflow = "hidden";
+        var p = bv.play(); if (p && p.catch) p.catch(function(){});
+        document.getElementById("vboxClose").focus();
+      });
+    });
+    document.getElementById("vboxClose").addEventListener("click", close);
+    box.addEventListener("click", function(e){ if (e.target === box) close(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && box.classList.contains("on")) close(); });
+  })();
 
   /* active nav link */
   var links = [].slice.call(document.querySelectorAll(".nav-links a"));
